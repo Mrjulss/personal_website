@@ -2,120 +2,168 @@
 @tailwind components;
 @tailwind utilities;
 
+/* One rhythm for everything that moves */
 :root {
-  --paper: #f4efe3;
-  --card: #fffcf2;
-  --ink: #1e1b16;
-  --muted: #6e6757;
-}
-
-html {
-  scroll-behavior: smooth;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --glide: cubic-bezier(0.6, 0, 0.15, 1);
+  --calm: 0.5s;
+  --slow: 0.9s;
 }
 
 body {
-  background-color: var(--paper);
-  color: var(--ink);
-  /* faint dot grid for a drafting-paper feel */
-  background-image: radial-gradient(rgba(30, 27, 22, 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background: #fff;
+  color: #1c2126;
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 ::selection {
-  background: #fdb827;
-  color: var(--ink);
+  background: #cfdde8;
+}
+
+:focus-visible {
+  outline: 2px solid #1c2126;
+  outline-offset: 4px;
 }
 
 @layer components {
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-ink px-5 py-2.5 font-mono text-sm font-bold shadow-hard transition-all duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none;
+  /* A quiet grey line; on hover an ink line is drawn over it from the left,
+     and on leaving it withdraws to the right. */
+  .link,
+  .prose a {
+    padding-bottom: 2px;
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(#c3cad0, #c3cad0);
+    background-repeat: no-repeat;
+    background-position: 100% 100%, 0 100%;
+    background-size: 0 1px, 100% 1px;
+    transition: background-size var(--calm) var(--ease);
   }
 
-  .btn-primary {
-    @apply bg-ink text-paper;
+  .link:hover,
+  .prose a:hover,
+  .row:hover .link,
+  .row:focus-visible .link {
+    background-position: 0 100%, 0 100%;
+    background-size: 100% 1px, 100% 1px;
   }
 
-  .btn-secondary {
-    @apply bg-card;
+  /* Pointing at one row lets the others step back */
+  .row {
+    transition: opacity var(--calm) var(--ease);
   }
 
-  .chip {
-    @apply inline-block border border-ink/50 bg-paper px-2 py-0.5 font-mono text-[11px] leading-5;
+  @media (hover: hover) {
+    .row-list:hover .row:not(:hover) {
+      opacity: 0.4;
+    }
   }
 
-  .rainbow-bar {
-    background: linear-gradient(
-      to right,
-      #61bb46 0%,
-      #61bb46 16.66%,
-      #fdb827 16.66%,
-      #fdb827 33.33%,
-      #f5821f 33.33%,
-      #f5821f 50%,
-      #e03a3e 50%,
-      #e03a3e 66.66%,
-      #963d97 66.66%,
-      #963d97 83.33%,
-      #009ddc 83.33%,
-      #009ddc 100%
-    );
+  /* The note on the right gives way to a preview in the same spot */
+  .row-swap {
+    display: grid;
+    justify-items: end;
   }
 
-  /* horizontal pinstripes of a System 1 title bar */
-  .titlebar-stripes {
-    background-image: repeating-linear-gradient(
-      to bottom,
-      var(--ink) 0,
-      var(--ink) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-    opacity: 0.25;
+  .row-swap > * {
+    grid-area: 1 / 1;
+    transition: opacity 0.35s ease-out;
   }
 
-  .deco-stripes {
-    background-image: repeating-linear-gradient(
-      45deg,
-      transparent 0,
-      transparent 10px,
-      rgba(30, 27, 22, 0.06) 10px,
-      rgba(30, 27, 22, 0.06) 20px
-    );
+  .row-swap > :last-child,
+  .row:hover .row-swap > :first-child,
+  .row:focus-visible .row-swap > :first-child {
+    opacity: 0;
   }
 
-  .nav-link {
-    @apply relative px-1 py-2 font-mono text-sm;
+  .row:hover .row-swap > :last-child,
+  .row:focus-visible .row-swap > :last-child {
+    opacity: 1;
+    transition-delay: 0.15s;
   }
 
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background: var(--ink);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.2s ease;
+  /* Without a pointer, or without room for both, the preview is simply there */
+  @media (hover: none), (max-width: 1279px) {
+    .row-swap {
+      justify-items: start;
+      width: 100%;
+    }
+
+    .row-swap > :first-child {
+      display: none;
+    }
+
+    .row-swap > :last-child,
+    .row:hover .row-swap > :last-child {
+      opacity: 1;
+      transition-delay: 0s;
+    }
   }
 
-  .nav-link:hover::after,
-  .nav-link[aria-current="page"]::after {
-    transform: scaleX(1);
+  /* A photo is uncovered from the text side. The picture itself
+     stays still; only its edge moves. */
+  .photo-layer {
+    clip-path: inset(0);
+    transition: clip-path var(--slow) var(--glide);
+  }
+
+  @starting-style {
+    .photo-layer {
+      clip-path: inset(0 0 0 100%);
+    }
+  }
+
+  .photo-layer.is-out {
+    clip-path: inset(0 0 0 100%);
   }
 }
 
+/* Moving between pages */
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(.page) {
+  animation: leave 0.22s ease-out both;
+}
+
+::view-transition-new(.page) {
+  animation: arrive 0.7s 0.3s ease-out both;
+}
+
+::view-transition-group(.photo) {
+  overflow: clip;
+  animation-duration: var(--slow);
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(.photo),
+::view-transition-new(.photo) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: var(--slow);
+  animation-timing-function: var(--ease);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .link,
+  .prose a,
+  .row,
+  .row-swap > *,
+  .photo-layer {
+    transition: none;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

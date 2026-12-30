@@ -1,28 +1,34 @@
 import type { Metadata } from "next";
-import ProjectCard from "@/components/project-card";
+import TextPage from "../components/text-page";
 import { projects } from "../lib/data";
 
 export const metadata: Metadata = {
-  title: "Projects — Julian Sibbing",
-  description: "Things Julian Sibbing has built: web platforms, ML tools, and university projects.",
+  title: "Projects",
+  description: "Web platforms, machine learning tools and university projects by Julian Sibbing.",
 };
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 md:py-20">
-      <p className="font-mono text-xs text-muted">02 / PROJECTS</p>
-      <h1 className="mt-2 text-4xl font-bold tracking-tighter sm:text-5xl">Things I&apos;ve built</h1>
-      <div className="rainbow-bar mt-5 h-1.5 w-28" aria-hidden="true" />
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-        A mix of products, university projects and machine learning experiments —{" "}
-        {projects.length} builds and counting.
-      </p>
-
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} index={i} />
+    <TextPage title="Projects" current="/projects">
+      <ul className="space-y-10">
+        {projects.map((p) => (
+          <li key={p.slug} id={p.slug} className="scroll-mt-12">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+              <h2 className="font-medium">
+                {p.href ? (
+                  <a href={p.href} className="link">
+                    {p.title}
+                  </a>
+                ) : (
+                  p.title
+                )}
+              </h2>
+              <span className="text-muted">{p.period}</span>
+            </div>
+            <p className="mt-2 text-muted">{p.description}</p>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </TextPage>
   );
 }

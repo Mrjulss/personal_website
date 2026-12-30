@@ -1,89 +1,85 @@
 export interface Project {
+  /** Its place on the projects page: /projects#slug */
   slug: string;
   title: string;
   period: string;
   description: string;
-  tags: string[];
-  image?: string;
-  imageContain?: boolean;
   href?: string;
+  /** A few words, shown when someone points at it on the home page */
+  short?: string;
+  /** Listed on the home page */
+  home?: boolean;
 }
 
 export const projects: Project[] = [
   {
-    slug: "coup-online.live",
+    slug: "coup-online",
     title: "Coup Online",
+    home: true,
+    short: "A bluffing card game in the browser",
     period: "Feb 2026 – present",
     description:
       "Browser-based real-time implementation of the social deduction card game Coup. Real-time multiplayer architecture built on Server-Sent Events, with Firebase-backed game state synchronization.",
-    tags: ["Next.js", "Express", "Firebase", "SSE"],
   },
   {
-    slug: "gute-dinge-ki.app",
+    slug: "gute-dinge-ki",
     title: "Gute Dinge KI",
+    home: true,
+    short: "Finds funding for charitable ideas",
     period: "Nov 2025 – present",
     description:
       "AI-powered platform that matches charitable project ideas with suitable funding foundations via a guided chat and hybrid search. Developed within TUM Social AI in partnership with Kulturator (Gute-Dinge-Stiftung).",
-    image: "/socialAi.png",
-    imageContain: true,
-    tags: ["Next.js", "MongoDB", "Node.js", "RAG", "Auth0"],
   },
   {
-    slug: "movara.app",
+    slug: "movara",
     title: "Movara",
+    home: true,
+    short: "Sign-up for university sports",
     period: "Apr – Aug 2025",
     description:
       "Multi-sided web platform enabling university sports departments to offer events and students to register — customizable event management, Stripe payments, and third-party API integration. Built in the SEBA course at TUM.",
-    image: "/Movara.png",
-    imageContain: true,
-    tags: ["MongoDB", "Express", "React", "Node.js", "Stripe"],
   },
   {
-    slug: "online-ide.tum",
+    slug: "online-ide-tum",
     title: "Online IDE @ TUM",
     period: "Oct 2024 – Jan 2025",
     description:
       "A web-based IDE developed for a university project at TUM, offering an interactive coding environment on a microservice architecture.",
-    tags: ["Angular", "Spring Boot", "Microservices", "CI/CD"],
   },
   {
-    slug: "bachelor-thesis.pdf",
+    slug: "bachelor-thesis",
     title: "Bachelor Thesis",
+    home: true,
+    short: "Forest maps read by a neural network",
     period: "Mar – Aug 2024",
     description:
       "Semantic segmentation of forest maps using a custom deep learning model based on U-Net. Graded within a B.Sc. finished as third best graduate of the year.",
-    image: "/bachelor.png",
-    tags: ["Python", "PyTorch", "Deep Learning", "U-Net"],
     href: "/Julian_Sibbing_Bachelor_Thesis.pdf",
   },
   {
-    slug: "faster-optimizers.py",
+    slug: "faster-optimizers",
     title: "Faster Optimizers",
+    home: true,
+    short: "Watch gradient descent find its way",
     period: "May – Jun 2024",
     description:
       "Tool for visualizing various gradient descent optimizers in real time — watch SGD, Momentum and Adam race across loss surfaces.",
-    image: "/optimizer.png",
-    tags: ["Python", "Machine Learning", "NumPy"],
   },
   {
-    slug: "govlearn.app",
+    slug: "govlearn",
     title: "GovLearn",
     period: "Sep 2023 – Feb 2024",
     description:
       "Training recommendation platform that connects government employees with tailored training programs in the digital space, including a custom release pipeline via GitHub Actions.",
-    tags: ["React", "Spring Boot", "PostgreSQL", "GitHub Actions"],
   },
   {
-    slug: "portfolio.tsx",
+    slug: "this-website",
     title: "This Website",
     period: "Ongoing",
     description:
-      "The site you are looking at — a personal portfolio built with Next.js and Tailwind CSS, redesigned in a retro-Apple builder style.",
-    tags: ["Next.js", "Tailwind CSS", "TypeScript"],
+      "The site you are looking at — a home for my writing and projects, built with Next.js and Tailwind CSS.",
   },
 ];
-
-export const featuredSlugs = ["gute-dinge-ki.app", "movara.app", "bachelor-thesis.pdf"];
 
 export interface ExperienceEntry {
   company: string;
@@ -216,9 +212,11 @@ export const skillGroups: { label: string; items: string[] }[] = [
   { label: "Languages", items: ["German (native)", "English (C1, TOEFL 108/120)"] },
 ];
 
+export const email = "mail@juliansibbing.de";
+
 export const urls = {
   github: "https://github.com/Mrjulss",
   linkedin: "https://www.linkedin.com/in/julian-sibbing/",
-  email: "mailto:juliansibbing@web.de",
+  email: `mailto:${email}`,
   cv: "/Julian_Sibbing_CV.pdf",
 };
