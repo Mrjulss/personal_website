@@ -91,6 +91,13 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
+    company: "Lio",
+    role: "Forward Deployed AI Engineer",
+    location: "Munich",
+    period: "Aug 2026 – present",
+    bullets: ["Building agents and working directly with customers"],
+  },
+  {
     company: "Pactos",
     role: "Backend Engineer",
     location: "Munich",
@@ -106,9 +113,9 @@ export const experience: ExperienceEntry[] = [
     location: "Munich",
     period: "Jan 2025 – Jan 2026",
     bullets: [
-      "Developed microservices integrating external banking interfaces in a large-scale platform",
-      "Designed and implemented REST APIs using Java and Spring Boot",
-      "Worked with distributed services and production infrastructure (Kubernetes, CI/CD)",
+      "Built and maintained Spring services connecting external banking partners to a comparison platform with hundreds of thousands of users",
+      "Designed and implemented REST APIs in Java and Spring Boot",
+      "Handled deployment and operations on Kubernetes",
     ],
   },
   {
@@ -117,7 +124,8 @@ export const experience: ExperienceEntry[] = [
     location: "Münster",
     period: "Apr 2023 – Aug 2024",
     bullets: [
-      "Contributed to the development of three enterprise software products in a consulting environment",
+      "Designed and implemented business processes in SAP S/4HANA, including automated debt-collection handover and duplicate detection",
+      "Built Fiori apps and OData interfaces used in client projects",
       "Collaborated directly with clients to understand requirements and translate them into technical solutions",
       "Led technical presentations and product demos for solutions I helped develop",
     ],
@@ -127,7 +135,9 @@ export const experience: ExperienceEntry[] = [
     role: "Intern in IT Consulting",
     location: "Münster",
     period: "Feb 2023 – Apr 2023",
-    bullets: ["Designed and implemented an SAP Fiori app"],
+    bullets: [
+      "Designed and built an SAP product for managing tax exemption certificates, using ABAP OO, OData and SAP UI5",
+    ],
   },
   {
     company: "University of Münster — Chair of Data Science",
@@ -190,7 +200,7 @@ export const education: EducationEntry[] = [
 ];
 
 export const achievements = [
-  "START HACK Munich 2025 — Lio AI Procurement Challenge Winner (1st Place)",
+  "1st place at START Hack Munich 2025, Lio challenge, with a realtime speech-to-text negotiation platform",
 ];
 
 export const volunteering = [

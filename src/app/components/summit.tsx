@@ -45,6 +45,7 @@ export default function Summit({
             <h1 className="font-medium">Julian Sibbing</h1>
             <p className="mt-2 max-w-[25em] text-muted">
               I build software at the intersection of engineering, machine learning and product.
+              Right now I do that at Lio in Munich, as a Forward Deployed AI Engineer.
             </p>
           </div>
 
